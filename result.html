@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Skill Gap Analyzer | Analysis Result</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+<div class="dashboard-wrapper">
+
+
+<div class="dashboard-box">
+
+
+<!-- TITLE -->
+
+<h1 class="dashboard-title">
+Resume Analysis Result
+</h1>
+
+
+<p class="dashboard-subtitle">
+Analysis of your resume based on the selected job role and required skills
+</p>
+
+
+<div class="result-content">
+
+
+<!-- SAFE VARIABLE HANDLING -->
+
+{% set job = job_role|default("Not specified") %}
+{% set percent = (match_percentage|default(0))|int %}
+{% set matched = matched_skills|default([]) %}
+{% set missing = missing_skills|default([]) %}
+
+
+<!-- JOB ROLE -->
+
+<h2>
+<i class="fa-solid fa-briefcase"></i>
+Job Role: {{ job.title() }}
+</h2>
+
+
+<!-- MATCH PERCENTAGE -->
+
+<h3>
+<i class="fa-solid fa-chart-simple"></i>
+Match Percentage: {{ percent }}%
+</h3>
+
+
+<!-- PROGRESS BAR -->
+
+<div class="progress-bar">
+
+<div class="progress-fill"
+style="width: {{ percent }}%">
+
+{{ percent }}%
+
+</div>
+
+</div>
+
+
+<!-- EVALUATION MESSAGE -->
+
+{% if percent >= 80 %}
+
+<p class="success-msg">
+<i class="fa-solid fa-circle-check"></i>
+Your resume is highly suitable for this job role.
+</p>
+
+{% elif percent >= 50 %}
+
+<p class="warning-msg">
+<i class="fa-solid fa-triangle-exclamation"></i>
+Your resume is moderately suitable. Improve some skills.
+</p>
+
+{% else %}
+
+<p class="danger-msg">
+<i class="fa-solid fa-circle-xmark"></i>
+Your resume needs improvement. Learn missing skills.
+</p>
+
+{% endif %}
+
+
+<!-- MATCHED SKILLS -->
+
+<h3>
+<i class="fa-solid fa-check-circle"></i>
+Matched Skills
+</h3>
+
+
+{% if matched|length > 0 %}
+
+<table class="skill-table">
+
+<tr>
+<th>No</th>
+<th>Skill</th>
+</tr>
+
+{% for skill in matched %}
+
+<tr>
+<td>{{ loop.index }}</td>
+<td>{{ skill }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p class="danger-msg">
+No matching skills found.
+</p>
+
+{% endif %}
+
+
+<!-- MISSING SKILLS -->
+
+<h3>
+<i class="fa-solid fa-triangle-exclamation"></i>
+Missing Skills
+</h3>
+
+
+{% if missing|length > 0 %}
+
+<table class="skill-table">
+
+<tr>
+<th>No</th>
+<th>Skill</th>
+</tr>
+
+{% for skill in missing %}
+
+<tr>
+<td>{{ loop.index }}</td>
+<td>{{ skill }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p class="success-msg">
+No missing skills. Your resume is fully suitable.
+</p>
+
+{% endif %}
+<h3>
+<i class="fa-solid fa-user-graduate"></i>
+Career Recommendations
+</h3>
+
+{% if recommendations %}
+
+<table class="skill-table">
+
+<tr>
+<th>No</th>
+<th>Job Role</th>
+<th>Match %</th>
+</tr>
+
+{% for role, percent in recommendations %}
+
+<tr>
+<td>{{ loop.index }}</td>
+<td>{{ role.title() }}</td>
+<td>{{ percent }}%</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+<!-- BUTTON -->
+
+<a href="/dashboard" class="dashboard-button">
+
+<i class="fa-solid fa-arrow-left"></i>
+Analyze Another Resume
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>

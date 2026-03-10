@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Skill Gap Analyzer | Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+<div class="dashboard-wrapper">
+
+
+<div class="dashboard-box">
+
+
+<!-- TITLE -->
+
+<h1 class="dashboard-title">
+
+Resume Analysis Dashboard
+
+</h1>
+
+
+<!-- SUBTITLE -->
+
+<p class="dashboard-subtitle">
+
+Upload your resume and select your target job role to identify skill gaps and improve your career readiness.
+
+</p>
+
+
+<!-- FORM START -->
+
+<form action="/analyze" method="POST" enctype="multipart/form-data">
+
+
+<!-- JOB ROLE -->
+
+<label>
+
+<i class="fa-solid fa-briefcase"></i>
+Select Job Role
+
+</label>
+
+<select name="job_role" required>
+
+<option value="">-- Select Job Role --</option>
+
+{% for role in job_roles %}
+
+<option value="{{ role }}">{{ role.title() }}</option>
+
+{% endfor %}
+
+</select>
+
+
+<!-- EXPERIENCE -->
+
+<label>
+
+<i class="fa-solid fa-user"></i>
+Experience Level
+
+</label>
+
+<select name="experience">
+
+<option value="">-- Select Experience --</option>
+
+<option value="fresher">Fresher</option>
+
+<option value="junior">Junior</option>
+
+<option value="mid">Mid Level</option>
+
+<option value="senior">Senior</option>
+
+</select>
+
+
+<!-- DOMAIN -->
+
+<label>
+
+<i class="fa-solid fa-layer-group"></i>
+Domain
+
+</label>
+
+<select name="domain">
+
+<option value="">-- Select Domain --</option>
+
+<option>Software Development</option>
+
+<option>Data Science</option>
+
+<option>Artificial Intelligence</option>
+
+<option>Web Development</option>
+
+<option>Cyber Security</option>
+
+<option>Cloud Computing</option>
+
+<option>Mobile Development</option>
+
+</select>
+
+
+<!-- SKILL LEVEL -->
+
+<label>
+
+<i class="fa-solid fa-chart-simple"></i>
+Skill Level
+
+</label>
+
+<select name="skill_level">
+
+<option value="">-- Select Skill Level --</option>
+
+<option>Beginner</option>
+
+<option>Intermediate</option>
+
+<option>Advanced</option>
+
+</select>
+
+
+<!-- FILE -->
+
+<label>
+
+<i class="fa-solid fa-file"></i>
+Upload Resume (PDF)
+
+</label>
+
+<input type="file" name="resume" accept=".pdf" required>
+
+
+<!-- BUTTON -->
+
+<input
+type="submit"
+value="Analyze Resume"
+class="dashboard-button"
+onclick="showLoading()">
+
+
+<!-- LOADING TEXT -->
+
+<div id="loading" class="loading-text">
+
+<i class="fa-solid fa-spinner fa-spin"></i>
+Analyzing your resume, please wait...
+
+</div>
+
+
+</form>
+
+
+</div>
+
+
+</div>
+
+
+<!-- SCRIPT -->
+
+<script>
+
+function showLoading()
+{
+document.getElementById("loading").style.display = "block";
+}
+
+</script>
+
+
+</body>
+
+</html>
